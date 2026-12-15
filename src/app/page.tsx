@@ -16,6 +16,7 @@ import {
   MailIcon,
   MapPinIcon,
 } from "@/components/icons";
+import ChatWidget from "@/components/ChatWidget";
 
 const nav = [
   { href: "#about", label: "About" },
@@ -62,6 +63,7 @@ export default function Home() {
       </main>
 
       <Footer />
+      <ChatWidget />
     </>
   );
 }

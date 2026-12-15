@@ -1,6 +1,18 @@
 # Anna-Mariia Irshak — Personal Site
 
-A professional portfolio site built with Next.js (App Router), TypeScript and Tailwind CSS.
+A professional portfolio site built with Next.js (App Router), TypeScript and Tailwind CSS, with a Personal Info ChatBot powered by OpenRouter.
+
+## Environment variables
+
+Copy `.env.example` to `.env` and set the values:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Description |
+| --- | --- |
+| `OPENROUTER_API_KEY` | OpenRouter API key used by the chatbot. Read on the server only. |
 
 ## Development
 

@@ -13,6 +13,7 @@ cp .env.example .env
 | Variable | Description |
 | --- | --- |
 | `OPENROUTER_API_KEY` | OpenRouter API key used by the chatbot. Read on the server only. |
+| `OPENROUTER_MODEL` | OpenRouter model ID used by the chatbot, e.g. `google/gemma-4-26b-a4b-it:free`. |
 
 ## Development
 

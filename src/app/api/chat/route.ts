@@ -1,7 +1,6 @@
 import { systemPrompt } from "@/lib/chat-context";
 
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
-const MODEL = "google/gemma-4-26b-a4b-it:free";
 
 const MAX_MESSAGES = 12;
 const MAX_MESSAGE_LENGTH = 1000;
@@ -56,7 +55,12 @@ function errorResponse(status: number, error: string) {
   return Response.json({ error }, { status });
 }
 
-async function callOpenRouter(apiKey: string, messages: ChatMessage[], signal: AbortSignal) {
+async function callOpenRouter(
+  apiKey: string,
+  model: string,
+  messages: ChatMessage[],
+  signal: AbortSignal,
+) {
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(OPENROUTER_URL, {
       method: "POST",
@@ -66,7 +70,7 @@ async function callOpenRouter(apiKey: string, messages: ChatMessage[], signal: A
         "X-Title": "Personal Info ChatBot",
       },
       body: JSON.stringify({
-        model: MODEL,
+        model,
         stream: true,
         max_tokens: MAX_TOKENS,
         temperature: 0.3,
@@ -121,7 +125,8 @@ function toTextStream(upstream: ReadableStream<Uint8Array>): ReadableStream<Uint
 
 export async function POST(request: Request) {
   const apiKey = process.env.OPENROUTER_API_KEY;
-  if (!apiKey) return errorResponse(500, "The chat assistant is not configured.");
+  const model = process.env.OPENROUTER_MODEL;
+  if (!apiKey || !model) return errorResponse(500, "The chat assistant is not configured.");
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (isRateLimited(ip)) {
@@ -140,7 +145,7 @@ export async function POST(request: Request) {
 
   let upstream: Response;
   try {
-    upstream = await callOpenRouter(apiKey, messages, request.signal);
+    upstream = await callOpenRouter(apiKey, model, messages, request.signal);
   } catch {
     return errorResponse(502, "The assistant is unreachable right now. Please try again.");
   }
